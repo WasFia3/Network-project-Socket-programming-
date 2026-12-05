@@ -69,10 +69,10 @@ public class WebServer {
                 fileRequested = fileRequested.substring(0, queryIndex);
             }
 
-            File file = new File(ROOT_DIR + fileRequested);
+            File file = resolveInsideRoot(ROOT_DIR, fileRequested);
             String contentType = getContentType(fileRequested);
 
-            if (file.exists()) {
+            if (file != null && file.exists()) {
                 byte[] fileData = Files.readAllBytes(file.toPath());
                 out.println("HTTP/1.1 200 OK");
                 out.println("Content-Type: " + contentType);
@@ -82,8 +82,8 @@ public class WebServer {
                 dataOut.write(fileData, 0, fileData.length);
                 dataOut.flush();
             } else {
-                File imgFile = new File(ROOT_IMG + fileRequested);
-                if (imgFile.exists()) {
+                File imgFile = resolveInsideRoot(ROOT_IMG, fileRequested);
+                if (imgFile != null && imgFile.exists()) {
                     byte[] fileData = Files.readAllBytes(imgFile.toPath());
                     out.println("HTTP/1.1 200 OK");
                     out.println("Content-Type: " + contentType);
@@ -101,6 +101,22 @@ public class WebServer {
             System.err.println("Client request handling exception: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Resolves the requested path inside the given root folder.
+     * Returns null if the path escapes the root (e.g. "/../../etc/passwd"),
+     * so a client can never read files outside the website folder.
+     */
+    private static File resolveInsideRoot(String root, String requestedPath) throws IOException {
+        File rootDir = new File(root).getCanonicalFile();
+        File target = new File(rootDir, requestedPath).getCanonicalFile();
+        String rootPath = rootDir.getPath() + File.separator;
+        if (!target.getPath().startsWith(rootPath)) {
+            System.out.println("Blocked path traversal attempt: " + requestedPath);
+            return null;
+        }
+        return target;
     }
 
     private static String getContentType(String fileRequested) {
