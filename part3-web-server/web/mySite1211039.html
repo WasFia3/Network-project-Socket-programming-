@@ -1,20 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" dir="ltr">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="Style.css">
-	<title>My site</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap">
+    <link rel="stylesheet" href="Style.css">
+    <title>My site - Wasfia Awwad</title>
 </head>
 <body>
-<div class="search">
-	<h1> Use the search bar to search for paintings by name!</h1>
-	<form action="/search" method="get">
-		<input type="search" name="query" placeholder="Image name..." required>
-		<button type="submit">Get Image</button>
-	</form>
+    <header>
+        <div>
+            <a class="name" href="main_en.html">Wasfia Awwad</a>
+        </div>
+        <nav>
+            <a href="main_en.html">Home</a>
+            <a class="here" href="mySite1211039.html">MySite</a>
+            <a href="main_ar.html">العربية</a>
+        </nav>
+    </header>
 
-</div>
+    <main>
+        <section class="search">
+            <h2>Looking for a painting?</h2>
+            <p>Use the search bar to search for paintings by name!</p>
+            <form action="/search" method="get">
+                <input type="search" name="query" placeholder="Image name..." aria-label="Image name" required>
+                <button type="submit">Get Image</button>
+            </form>
+        </section>
+    </main>
 
+    <footer>This page is served by a web server I wrote in Java from scratch.</footer>
 </body>
 </html>

@@ -1,37 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="icon" type="image/icon" href="favicon.ico">
-	<link rel="stylesheet" href="Style.css">
-	<title>ENCS3320-My First Webserver</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Baloo+2:wght@700;800&family=Tajawal:wght@400;700;800&display=swap">
+    <link rel="stylesheet" href="Style.css">
+    <title>خادم الويب ENCS3320 - وصفية عواد</title>
 </head>
 <body>
-	<header>
-		<h1>Welcome to <span id=h1red>Computer Networks, ENCS3320-Webserver </span></h1> 
-		<div class="buttons" id="buttonsAR">
-		<a href="main_en.html" style="margin-right:5px"  >الانجليزية</a>
-		<a href="mySite1211039.html" style="margin-right:5px" >MySite</a>
-		<a href="https://www.birzeit.edu/" target="_blank" title="Berzeit official website" style="margin-right:5px" >بيرزيت</a>
-		</div>
-		<hr>
-	</header>
-	<br>
-	<div class="IMG" id="imgAR">
-		<img src="img1.jpg">
-		<div class="description">لوحة هدية لصديقتي</div>
-	</div>
+    <header>
+        <div>
+            <a class="name" href="main_ar.html">وصفية عواد</a>
+        </div>
+        <nav>
+            <a class="here" href="main_ar.html">الرئيسية</a>
+            <a href="mySite1211039.html">MySite</a>
+            <a href="main_en.html">English</a>
+            <a href="https://www.birzeit.edu/" target="_blank" title="موقع جامعة بيرزيت الرسمي">بيرزيت</a>
+        </nav>
+    </header>
 
-	<div class="IMG" id="imgAR">
-		<img src="img2.png">
-		<div class="description">رسمة لشخصية كرتونية</div>
-	</div>
-	<div class="box" id="boxAR"></span><h2>:أعضاء المجموعة</h2> <!-- make it a list DUMBASS-->
-	<dl><li>وصفية عواد: 1211039</li> <br>
-	<dt>أنا فنان رقمي علمت نفسي بنفسي، وطالب في تخصص علوم الحاسب.
-		لقد أكملت العديد من الدورات الدراسية في الكلية، بما في ذلك هياكل البيانات وأنظمة إدارة قواعد البيانات. من بين مشاريعي،
-		قمت بتطوير قاعدة بيانات لمؤسسة تعليمية. بالإضافة إلى ذلك، هذه بعض من لوحاتي.</dt></dl>
-	</div>
+    <main>
+        <h1 class="welcome">أهلاً بكم في خادم الويب لمساق <span class="course-name">شبكات الحاسوب ENCS3320</span></h1>
+
+        <div class="intro">
+        <section class="about">
+            <h2>أهلاً، أنا وصفية!</h2>
+            <p>أنا فنانة رقمية علّمت نفسي بنفسي، وطالبة في تخصص علوم الحاسوب. أكملت العديد من المساقات الجامعية، منها هياكل البيانات وأنظمة إدارة قواعد البيانات. ومن بين مشاريعي، قمت بتطوير قاعدة بيانات لمؤسسة تعليمية.</p>
+            <p>وهذه بعض من لوحاتي.</p>
+            <p class="members"><strong>أعضاء المجموعة:</strong> وصفية عواد (1211039)</p>
+        </section>
+
+        <section class="paintings">
+            <figure class="polaroid">
+                <img src="img1.jpg" alt="لوحة هدية لصديقتي">
+                <figcaption>لوحة هدية لصديقتي</figcaption>
+            </figure>
+            <figure class="polaroid">
+                <img src="img2.png" alt="رسمة لشخصية كرتونية">
+                <figcaption>رسمة لشخصية كرتونية</figcaption>
+            </figure>
+        </section>
+        </div>
+    </main>
+
+    <footer>هذه الصفحة يقدّمها خادم ويب كتبته بلغة Java من الصفر.</footer>
 </body>
 </html>
