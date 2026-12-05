@@ -6,9 +6,8 @@ import static java.lang.System.out;
 
 public class WebServer {
     private static final int PORT = 1039;
-    private static final String ROOT_DIR = "C:\\Users\\a\\IdeaProjects\\SocketProgramming\\out\\production\\SocketProgramming\\web";
-    private static final String ROOT_IMG = "C:\\Users\\a\\IdeaProjects\\SocketProgramming\\out\\production\\SocketProgramming\\web\\Images";
-
+    private static final String ROOT_DIR = "web";
+    private static final String ROOT_IMG = "web/Images";
     private static ServerSocket serverSocket;
 
     public static void main(String[] args) {
@@ -30,8 +29,9 @@ public class WebServer {
             while (true) {
                 Socket clientSocket = serverSocket.accept();
                 out.println("New client connected: " + clientSocket.getInetAddress().getHostAddress());
-                handleClientRequest(clientSocket);
-            }
+                clientSocket.setSoTimeout(5000);
+                new Thread(() -> handleClientRequest(clientSocket)).start();
+                            }
         } catch (BindException e) {
             System.err.println("Server exception: Address already in use. Port " + PORT + " might be occupied.");
         } catch (IOException e) {
@@ -60,7 +60,7 @@ public class WebServer {
             }
 
             if (fileRequested.equals("/")) {
-                fileRequested = "/index.html";
+                fileRequested = "/main_en.html";
             }
 
             // Remove any query strings from the fileRequested path
